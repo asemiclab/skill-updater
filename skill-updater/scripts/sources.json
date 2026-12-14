@@ -1,0 +1,117 @@
+{
+  "accessibility": {
+    "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+    "digest": "ecb55107c0c7f06532174382d8673a7d2f8688db976eb6a183ada47f33fca78b",
+    "path": "skills/accessibility",
+    "repo": "addyosmani/web-quality-skills"
+  },
+  "adaptive": {
+    "commit": "3b5552aefa4cdf0fe5996a002ff4dea7f0e14fe9",
+    "digest": "02794bc331adbd4a412de3139afd56d5380955772daa03bcb752142de59f0ec0",
+    "path": "jetpack-compose/adaptive",
+    "repo": "android/skills"
+  },
+  "android-cli": {
+    "commit": "3b5552aefa4cdf0fe5996a002ff4dea7f0e14fe9",
+    "digest": "ebb63121a93c2f2dca0f119333d2ccaff8f922cbea68f82a2f7eaa64a531ec83",
+    "path": "devtools/android-cli",
+    "repo": "android/skills"
+  },
+  "astro": {
+    "commit": "c23a738a7ccc4b1e90e9fa65e4f15d0f56f66193",
+    "digest": "26f18ced6c356b86891e9a1a88187f2a6b4e923c083a19188297c76f5756121e",
+    "path": "plugins/astro/skills/astro",
+    "repo": "svyatov/agent-toolkit"
+  },
+  "clone-website": {
+    "commit": "14085f8ba2a15b5e7f509c78dfc4017dbbfced6d",
+    "digest": "dc3415ee886e99514d5f2c368a4297ae8ed5032bfb2439b719b84970d75f86f9",
+    "path": ".agents/skills/clone-website",
+    "repo": "JCodesMore/ai-website-cloner-template"
+  },
+  "figma-designer": {
+    "commit": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+    "digest": "de03ecf0a35fc979c16eaf43802e6b0698f53f685dfba8bc342b85ac4aeb4090",
+    "path": "skills/figma-designer",
+    "repo": "elayadesign/ai-design-skills"
+  },
+  "frontend-design": {
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "digest": "98e239f3f6a8e0a6391affe6ab96f1e7ed56072132bfd152ebcd761e79c45dc4",
+    "path": "skills/frontend-design",
+    "repo": "anthropics/skills"
+  },
+  "gemini-frontend-design": {
+    "commit": "482f4ef68d6faf4daca4443aca7a63d073f8f21d",
+    "digest": "efdf4ce8ae6de151826339bccf98b1eb799181c6dba4353dcb478a5cadfcbd01",
+    "path": "skills/gemini-frontend-design",
+    "repo": "google-gemini/demolab"
+  },
+  "landing-page-design": {
+    "commit": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+    "digest": "eb99ec7d5c0d2c393f0b8b24b3cc88f173c47fff881b321b7d6fffe8f3e34de9",
+    "path": "skills/landing-page-design",
+    "repo": "elayadesign/ai-design-skills"
+  },
+  "logo-design": {
+    "commit": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
+    "digest": "5b9fd1e744fa0d74db06a2d7fa69ff2d035b84fb17dd9ec2fbed80658670539a",
+    "path": "skills/logo-design",
+    "repo": "kaankiziltug/logo-design-skill"
+  },
+  "mobile-android-design": {
+    "commit": "31c8c6b062bfdd68486c5af0792d050ea0157213",
+    "digest": "22a04315e2d65d5a8295955f18dd82ed8bb3c84f5b9c4d5dc2ce66cdef8a94d3",
+    "path": "plugins/ui-design/skills/mobile-android-design",
+    "repo": "wshobson/agents"
+  },
+  "nano-banana-parallax": {
+    "commit": "482f4ef68d6faf4daca4443aca7a63d073f8f21d",
+    "digest": "48672afaf9f95f094fa8ea107db1eed9127a0f1f19b7d8af389643426ed40c54",
+    "path": "skills/nano-banana-parallax",
+    "repo": "google-gemini/demolab"
+  },
+  "seo": {
+    "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+    "digest": "8aa6dae6bb911f83654f74a9359f0656ed1ac45f8a3c114458843074248b3937",
+    "path": "skills/seo",
+    "repo": "addyosmani/web-quality-skills"
+  },
+  "seo-audit": {
+    "channel": "tags",
+    "commit": "539c089cd86c982b66c14b4635d9d2282c9c0821",
+    "digest": "47d7932a3674971968994d8c20e1a77b62305e9179419b32e188868c5f0f8d25",
+    "path": "",
+    "repo": "seo-skills/seo-audit-skill"
+  },
+  "ui-ux-pro-max": {
+    "commit": "95b29e8302d486bb41278b3e0d3602637d7e059a",
+    "digest": "b7262a7636f531d34708773d93ece14d502bb2d42b46ab7fb6b7566f86e5ae4f",
+    "path": ".claude/skills/ui-ux-pro-max",
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+  },
+  "unslop-ui": {
+    "commit": "78cf65d311da128c7f0a9ea25f62731056834251",
+    "digest": "09e6cc9bbd8c31c27bc7148db72e1c6fc710df2704c328ae722ae5dcac1e1cbb",
+    "path": "skills/unslop-ui",
+    "repo": "felipebasurto/unslop-ui"
+  },
+  "web-design-guidelines": {
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "digest": "65705a889023075fd442ea6b0f3e13d20ba2b17a24fd1f123c1350da8baa90d1",
+    "path": "skills/web-design-guidelines",
+    "repo": "vercel-labs/agent-skills"
+  },
+  "web-quality-audit": {
+    "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+    "digest": "255c0bd4186de61e0010550d40205e28a97392a189aa0785178706254aee7fca",
+    "path": "skills/web-quality-audit",
+    "repo": "addyosmani/web-quality-skills"
+  },
+  "webapp-testing": {
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "digest": "011019ca38be63e0a354aa580616894fd2cddcc22ae60cb25b3dc0ebea0e9490",
+    "path": "skills/webapp-testing",
+    "repo": "anthropics/skills"
+  }
+}
