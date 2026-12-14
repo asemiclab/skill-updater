@@ -8,7 +8,7 @@ import tempfile
 import zipfile
 
 BASE = Path(__file__).resolve().parent
-VERSION = "2.3.1"
+VERSION = "2.3.2"
 NAME = "skill-updater"
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -101,7 +101,7 @@ def main():
                 ensure(current["digest"] == m.digest(old),
                        "Local changes detected. Save your changes and restore the original files.")
             version = m.metadata(old, NAME) or "0.0.0"
-            ensure(tuple(map(int,version.split("."))) < (2,3,1),
+            ensure(tuple(map(int,version.split("."))) < (2,3,2),
                    "A newer version is installed, or the files differ for this version.")
             prior = m.baseline(current or {}, old)
             prior["version"] = version

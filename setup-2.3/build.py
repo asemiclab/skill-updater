@@ -58,7 +58,7 @@ def build():
                     "/win32icon:" + str(work / "app.ico"), "/win32manifest:" + str(base / "app.manifest"),
                     "/out:" + str(exe), *[f"/resource:{file},{file.name}" for file in resources.values()],
                     str(hashes), str(base / "Setup.cs")], cwd=work, check=True)
-    artifact = project / "Skill-Updater-2.3.1-Windows-x64.zip"
+    artifact = project / "Skill-Updater-2.3.2-Windows-x64.zip"
     with ZipFile(artifact, "w", ZIP_STORED) as z:
         z.write(exe, exe.name)
     with ZipFile(artifact) as z:

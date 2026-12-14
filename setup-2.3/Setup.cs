@@ -10,16 +10,16 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Diagnostics;
 
-[assembly: AssemblyCopyright("Copyright (c) 2026 asemic")]
+[assembly: AssemblyCopyright("Copyright (c) 2026 Asemic Lab")]
 [assembly: AssemblyTitle("Skill Updater Setup")]
 [assembly: AssemblyProduct("Skill Updater")]
 [assembly: AssemblyDescription("Offline installer for Skill Updater for Codex")]
-[assembly: AssemblyVersion("2.3.1.0")]
-[assembly: AssemblyFileVersion("2.3.1.0")]
+[assembly: AssemblyVersion("2.3.2.0")]
+[assembly: AssemblyFileVersion("2.3.2.0")]
 
 internal static class Setup
 {
-    internal const string Version = "2.3.1";
+    internal const string Version = "2.3.2";
     private const string Skill = "skill-updater";
 
     internal static string Destination()
@@ -158,7 +158,7 @@ internal sealed class SetupForm : Form
         AddText("Skill Updater", 94, 23, 330, 38, 19, true, Ink);
         AddText("Version " + Setup.Version + "   ·   Windows x64", 96, 59, 420, 24, 10, false, Muted);
         heading = AddText(existing ? "Update your Codex skill" : "Install the Codex skill", 30, 101, 540, 38, 16, true, Ink);
-        description = AddText(existing ? "Setup will back up the previous version. If version 2.3.1 is already installed, setup will verify its files." :
+        description = AddText(existing ? "Setup will back up the previous version. If version 2.3.2 is already installed, setup will verify its files." :
             "Install for the current user. Python and Git are included. No internet connection is required for setup.",
             31, 145, 536, 62, 11, false, Muted);
         detail = AddText("Skill folder", 32, 219, 535, 22, 10, true, Ink);
@@ -208,7 +208,7 @@ internal sealed class SetupForm : Form
         {
             var result = await Task.Run(() => Setup.Install(target, message =>
                 Invoke(new Action(() => status.Text = message))));
-            heading.Text = result[0] == "current" ? "Version 2.3.1 is already installed" :
+            heading.Text = result[0] == "current" ? "Version 2.3.2 is already installed" :
                 result[0] == "updated" ? "Update complete" : "Installation complete";
             description.Text = "Open a Codex chat and type “Check for skill updates”. Restart Codex if the skill is missing.";
             if (result.Length > 1) { detail.Text = "Backup folder"; path.Text = result[1]; }
