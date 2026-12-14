@@ -1,0 +1,2 @@
+6822ca4deb8ea6e06310577933a8178698b92cb3acbb4f19aa45438dae5a17cb  Skill-Updater-2.3.0-Windows-x64.zip
+793f69ada9b6f540adfa2a075592b1263b045a449cb3744cc67844799ddef770  skill-updater-2.3.0.zip

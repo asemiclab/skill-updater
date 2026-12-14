@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+/setup-2.3/build/
+/setup-2.3/dependencies/
+/setup-2.3/QA */
+/backup-before-*/
+*.zip
+*.exe
+.env
+.venv/
