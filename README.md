@@ -2,7 +2,7 @@
 
 Find out which Codex skills have changed, what matters for your work and what deserves a closer review. Skill Updater compares installed skills with their GitHub sources, ranks updates by relevance and assesses installation risk separately. You choose which revisions to install. Each replacement starts with a backup.
 
-**[Download the Windows x64 installer](https://github.com/asemiclab/skill-updater/releases/download/v2.3.1/Skill-Updater-2.3.1-Windows-x64.zip)** · [English release 2.3.1](https://github.com/asemiclab/skill-updater/releases/tag/v2.3.1) · [Manual setup ZIP](https://github.com/asemiclab/skill-updater/releases/download/v2.3.1/skill-updater-2.3.1.zip) · [MIT license](LICENSE)
+**[Download the Windows x64 installer](https://github.com/asemiclab/skill-updater/releases/download/v2.3.2/Skill-Updater-2.3.2-Windows-x64.zip)** · [English release 2.3.2](https://github.com/asemiclab/skill-updater/releases/tag/v2.3.2) · [Manual setup ZIP](https://github.com/asemiclab/skill-updater/releases/download/v2.3.2/skill-updater-2.3.2.zip) · [MIT license](LICENSE)
 
 ## Install on Windows x64
 
@@ -20,7 +20,7 @@ Setup works offline and includes Python and Git for the current user. Checking f
 The executable is unsigned. To check the integrity of the download, run this command in PowerShell from the download folder and compare the result with [SHA256SUMS.txt](SHA256SUMS.txt).
 
 ```powershell
-Get-FileHash .\Skill-Updater-2.3.1-Windows-x64.zip -Algorithm SHA256
+Get-FileHash .\Skill-Updater-2.3.2-Windows-x64.zip -Algorithm SHA256
 ```
 
 ## Try it in Codex
@@ -47,11 +47,11 @@ Checks do not install updates. Scheduled checks require separate configuration. 
 
 ## Files and backups
 
-The data directory is `CODEX_HOME`, which defaults to `~/.codex`. A fresh installation uses `skills/skill-updater` under that directory. Setup also detects an existing copy in `~/.agents/skills`. Private tools live in `skill-updates/.runtime/2.3.1`. Backups and receipts live together in `skill-updates/<skill-name>`. Keep the receipts with their backups.
+The data directory is `CODEX_HOME`, which defaults to `~/.codex`. A fresh installation uses `skills/skill-updater` under that directory. Setup also detects an existing copy in `~/.agents/skills`. Private tools live in `skill-updates/.runtime/2.3.2`. Backups and receipts live together in `skill-updates/<skill-name>`. Keep the receipts with their backups.
 
 ## Manual installation and diagnostics
 
-For macOS, Linux or an existing Python environment, download the [skill ZIP](https://github.com/asemiclab/skill-updater/releases/download/v2.3.1/skill-updater-2.3.1.zip). Install Python 3.12 or later and Git. For a fresh install, extract the `skill-updater` directory into `$CODEX_HOME/skills` or `~/.codex/skills`. Check that the resulting path ends in `skills/skill-updater/SKILL.md`, then restart Codex.
+For macOS, Linux or an existing Python environment, download the [skill ZIP](https://github.com/asemiclab/skill-updater/releases/download/v2.3.2/skill-updater-2.3.2.zip). Install Python 3.12 or later and Git. For a fresh install, extract the `skill-updater` directory into `$CODEX_HOME/skills` or `~/.codex/skills`. Check that the resulting path ends in `skills/skill-updater/SKILL.md`, then restart Codex.
 
 On macOS or Linux, run `python3 -B scripts/manage.py check --profile web` from the skill folder. For PowerShell diagnostics, open the folder containing `install.ps1` and run the following commands.
 
@@ -69,8 +69,8 @@ Run `python -B -m unittest discover -s skill-updater/tests -q` from the reposito
 1. Create `setup-2.3/dependencies`.
 2. Save [Python 3.14.11 embeddable x64](https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip) as `python.zip` and [MinGit 2.56.1.2 x64](https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-64-bit.zip) as `git.zip` in that directory.
 3. Run `python setup-2.3/build.py`. The script checks the dependency hashes and writes the Windows ZIP to the repository root.
-4. Run `python setup-2.3/verify.py` to test setup in a temporary directory. To also test upgrade and rollback, save the [previous skill ZIP](https://github.com/asemiclab/skill-updater/releases/download/v2.3.0/skill-updater-2.3.0.zip) as `backup-before-2.3/skill-updater.zip`.
+4. Run `python setup-2.3/verify.py` to test setup in a temporary directory. To also test upgrade and rollback, save the [previous skill ZIP](https://github.com/asemiclab/skill-updater/releases/download/v2.3.1/skill-updater-2.3.1.zip) as `backup-before-2.3/skill-updater.zip`.
 
 ## License
 
-[MIT](LICENSE) · Copyright (c) 2026 asemic. Bundled third-party components retain [their own licenses](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE) · Copyright (c) 2026 Asemic Lab. Bundled third-party components retain [their own licenses](THIRD_PARTY_NOTICES.md).
