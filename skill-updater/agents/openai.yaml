@@ -1,4 +1,4 @@
 interface:
-  display_name: "Обновление скиллов"
-  short_description: "Приоритеты, риски, обновление и перенос скиллов Codex"
-  default_prompt: "Используй $skill-updater, чтобы проверить версии скиллов, показать важность обновлений и оценить риск установки."
+  display_name: "Skill Updater"
+  short_description: "Check, prioritize, update and transfer Codex skills"
+  default_prompt: "Use $skill-updater to check for skill updates, rank them by relevance and assess installation risks."
