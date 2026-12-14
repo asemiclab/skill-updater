@@ -24,7 +24,7 @@ import urllib.request
 import uuid
 import zipfile
 
-VERSION = "2.3.1"
+VERSION = "2.3.2"
 HERE = Path(__file__).resolve().parent
 # Embedded Python uses an isolated ._pth file and omits the script directory.
 if str(HERE) not in sys.path:
