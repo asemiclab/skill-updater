@@ -1,69 +1,76 @@
-# Skill Updater для Codex
+# Skill Updater for Codex
 
-Когда скиллов десятки, сложно понять, какие обновления стоит установить первыми. Skill Updater сравнивает локальные файлы с исходниками на GitHub, объясняет важность изменений для вашей работы и отдельно оценивает риск установки. Вы выбираете, что обновить. Перед заменой скилла менеджер сохраняет копию для отката.
+Find out which Codex skills have changed, what matters for your work and what deserves a closer review. Skill Updater compares installed skills with their GitHub sources, ranks updates by relevance and assesses installation risk separately. You choose which revisions to install. Each replacement starts with a backup.
 
-**Версия 2.3.0** · [Скачать установщик для Windows x64](https://github.com/asemiclab/skill-updater/releases/download/v2.3.0/Skill-Updater-2.3.0-Windows-x64.zip) · [Релиз на GitHub](https://github.com/asemiclab/skill-updater/releases/tag/v2.3.0) · [GitVerse](https://gitverse.ru/asemiclab/skill-updater)
+**[Download the Windows x64 installer](https://github.com/asemiclab/skill-updater/releases/download/v2.3.1/Skill-Updater-2.3.1-Windows-x64.zip)** · [English release 2.3.1](https://github.com/asemiclab/skill-updater/releases/tag/v2.3.1) · [Manual setup ZIP](https://github.com/asemiclab/skill-updater/releases/download/v2.3.1/skill-updater-2.3.1.zip) · [MIT license](LICENSE)
 
-## Установка на Windows x64
+## Install on Windows x64
 
-1. Скачайте ZIP по ссылке выше. В Проводнике выберите «Извлечь всё».
-2. Откройте извлечённую папку и дважды нажмите `Skill-Updater-Setup.exe`.
-3. Проверьте путь в окне установщика. Нажмите **«Установить»** или **«Обновить»** и дождитесь завершения.
-4. Перезапустите Codex, откройте новый чат и отправьте сообщение.
+1. Download the installer ZIP above. In File Explorer, right-click the file and choose **Extract All**.
+2. Open the extracted folder and double-click **Skill-Updater-Setup.exe**.
+3. Check the destination. Select **Install** or **Update** and wait for confirmation.
+4. Restart Codex, open a new chat and send this message.
 
 ```text
-$skill-updater Проверь обновления скиллов. Покажи, что стоит обновить в первую очередь и почему. Пока ничего не устанавливай.
+$skill-updater Check for skill updates. Show the top three priorities, explain the risks and wait for my decision before installing anything.
 ```
 
-Установщик работает без интернета. Python и Git уже внутри. Для проверки обновлений нужен доступ к GitHub. Если в архиве есть только исходники, вернитесь к ссылке **«Скачать установщик»** выше.
+Setup works offline and includes Python and Git for the current user. Checking for updates requires access to GitHub. If you only see source files, download the **Windows x64 installer** above.
 
-EXE без цифровой подписи. Для проверки целостности сравните SHA-256 скачанного ZIP с [контрольными суммами](SHA256SUMS.txt). В PowerShell из папки загрузки выполните `Get-FileHash .\Skill-Updater-2.3.0-Windows-x64.zip -Algorithm SHA256`.
+The executable is unsigned. To check the integrity of the download, run this command in PowerShell from the download folder and compare the result with [SHA256SUMS.txt](SHA256SUMS.txt).
 
-## Что спросить у Codex
+```powershell
+Get-FileHash .\Skill-Updater-2.3.1-Windows-x64.zip -Algorithm SHA256
+```
 
-| Задача | Пример сообщения |
+## Try it in Codex
+
+| Goal | Example request |
 | --- | --- |
-| Выбрать приоритеты | Проверь обновления для профиля design. Покажи три самых полезных изменения и риск каждого. |
-| Разобраться в риске | Покажи, что изменилось в скриптах и зависимостях accessibility. Дай ссылку на изменения. |
-| Обновить выбранные скиллы | Установи только проверенные обновления accessibility и seo из отчёта. Покажи результат по каждому. |
-| Отменить замену | Покажи резервные копии seo и откати его на предыдущую версию. |
-| Найти проблему | Проверь зависимости установленных скиллов. Покажи, каких команд не хватает. |
+| Prioritize work | Check the design profile and rank the three most useful updates. |
+| Assess a change | Show what changed in the accessibility scripts and dependencies. Link to the diff. |
+| Select updates | Install only the reviewed accessibility and seo revisions from the report. Show each result. |
+| Undo a change | List the backups for seo and restore the previous version. |
+| Diagnose problems | Check the dependencies of my installed skills and list missing commands. |
+| Move to another computer | Inspect the skills I selected for personal data before exporting them. |
 
-В примерах замените имена на свои. Профили `general`, `web`, `design`, `android` и `analytics` помогают оценить пользу изменений. Риск оценивается по содержимому файлов. Например, новый сетевой вызов требует отдельной проверки. Статический анализ не гарантирует безопасность кода.
+Use names from your own report. The profiles are `general`, `web`, `design`, `android` and `analytics`. A high-priority fix can also carry a high installation risk. A new outbound network call, for example, warrants review. Static checks cannot guarantee safety.
 
-### Как читать отчёт
+## Read the report
 
-- **Доступно обновление** — известен источник и найдены изменения. Сверьте пользу, риск и конкретную ревизию.
-- **Источник неизвестен или проверка не удалась** — актуальность пока не установлена. Проверьте источник и доступ к сети.
-- **Локальные изменения** — сохраните свои правки и разберите различия перед заменой.
-- **Внешнее управление** — используйте менеджер, который установил скилл.
+- **Update available** — review the exact revision, relevance and risk before selecting it.
+- **Unknown source or failed check** — verify the upstream repository and network access. The current version remains unconfirmed.
+- **Local changes** — preserve your edits and review the diff before replacing files.
+- **Externally managed** — update through the original manager.
 
-Проверка сама по себе не устанавливает обновления. Проверки по расписанию настраиваются отдельно. Менеджер также поддерживает перенос выбранных скиллов в ZIP, закрепление версии и пропуск отдельного обновления.
+Checks do not install updates. Scheduled checks require separate configuration. You can also pin a skill, skip a revision, recover an interrupted update or transfer selected skills in a ZIP.
 
-## Где лежат файлы
+## Files and backups
 
-Базовая папка — `CODEX_HOME`, по умолчанию `~/.codex`. Новый скилл устанавливается в `skills/skill-updater` внутри неё. Установщик учитывает и существующую копию в `~/.agents/skills`. Встроенные инструменты находятся в `skill-updates/.runtime/2.3.0`, резервные копии и история — в `skill-updates/<имя скилла>`. Сохраняйте копии вместе с записями об обновлениях.
+The data directory is `CODEX_HOME`, which defaults to `~/.codex`. A fresh installation uses `skills/skill-updater` under that directory. Setup also detects an existing copy in `~/.agents/skills`. Private tools live in `skill-updates/.runtime/2.3.1`. Backups and receipts live together in `skill-updates/<skill-name>`. Keep the receipts with their backups.
 
-## Ручная установка и командная строка
+## Manual installation and diagnostics
 
-Для macOS и Linux или собственного окружения скачайте [ZIP скилла без EXE](https://github.com/asemiclab/skill-updater/releases/download/v2.3.0/skill-updater-2.3.0.zip). Понадобятся Python 3.12+ и Git. Для первой установки распакуйте папку `skill-updater` в `$CODEX_HOME/skills` или `~/.codex/skills`. Проверьте, что файл лежит по пути `skills/skill-updater/SKILL.md`. Перезапустите Codex.
+For macOS, Linux or an existing Python environment, download the [skill ZIP](https://github.com/asemiclab/skill-updater/releases/download/v2.3.1/skill-updater-2.3.1.zip). Install Python 3.12 or later and Git. For a fresh install, extract the `skill-updater` directory into `$CODEX_HOME/skills` or `~/.codex/skills`. Check that the resulting path ends in `skills/skill-updater/SKILL.md`, then restart Codex.
 
-В macOS и Linux из папки скилла выполните `python3 -B scripts/manage.py check --profile web`. В Windows из папки с файлом `install.ps1` доступны команды для ручной диагностики.
+On macOS or Linux, run `python3 -B scripts/manage.py check --profile web` from the skill folder. For PowerShell diagnostics, open the folder containing `install.ps1` and run the following commands.
 
 ```powershell
 .\install.ps1 -CheckOnly
 .\install.ps1 -Arguments @('check','--profile','design')
 ```
 
-Подробности о проверке, восстановлении и самообновлении есть в [SKILL.md](skill-updater/SKILL.md). Для команды `self-update` подходит только ZIP скилла более новой версии. [Список известных источников](skill-updater/scripts/sources.json) можно изучить перед запуском. GitVerse служит площадкой распространения проекта. Для сверки скиллов менеджер обращается к GitHub.
+See the [command guide](skill-updater/SKILL.md) and [built-in source catalog](skill-updater/scripts/sources.json). Use a newer skill-only ZIP for `self-update`. The English and [Russian editions](https://gitverse.ru/asemiclab/skill-updater) have separate checksums. Setup protects an existing installation against replacement by a different package with the same version.
 
-## Сборка и тестирование
+## Build and test
 
-Из корня репозитория запустите `python -B -m unittest discover -s skill-updater/tests -q`. Для сборки EXE нужны Windows x64, компилятор C# из .NET Framework 4.x, Python 3.12+ и Pillow.
+Run `python -B -m unittest discover -s skill-updater/tests -q` from the repository root. Building the installer requires Windows x64, the .NET Framework 4.x C# compiler, Python 3.12+ and Pillow.
 
-1. Создайте папку `setup-2.3/dependencies`.
-2. Сохраните [Python 3.14.11 embeddable x64](https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip) как `python.zip`, а [MinGit 2.56.1.2 x64](https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-64-bit.zip) как `git.zip` в этой папке.
-3. Выполните `python setup-2.3/build.py`. Скрипт проверит SHA-256 зависимостей и создаст ZIP с установщиком в корне проекта.
-4. Выполните `python setup-2.3/verify.py` для проверки установки во временном каталоге. Для дополнительной проверки перехода с 2.2.0 и отката нужен архив скилла этой версии в `backup-before-2.3/skill-updater.zip`.
+1. Create `setup-2.3/dependencies`.
+2. Save [Python 3.14.11 embeddable x64](https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip) as `python.zip` and [MinGit 2.56.1.2 x64](https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-64-bit.zip) as `git.zip` in that directory.
+3. Run `python setup-2.3/build.py`. The script checks the dependency hashes and writes the Windows ZIP to the repository root.
+4. Run `python setup-2.3/verify.py` to test setup in a temporary directory. To also test upgrade and rollback, save the [previous skill ZIP](https://github.com/asemiclab/skill-updater/releases/download/v2.3.0/skill-updater-2.3.0.zip) as `backup-before-2.3/skill-updater.zip`.
 
-Установщик включает исходные архивы сторонних компонентов с их лицензиями. Исходный код и материалы сборки доступны у разработчиков [CPython](https://github.com/python/cpython/tree/v3.14.11), [Git for Windows](https://github.com/git-for-windows/git/tree/v2.56.1.windows.2) и [MinGit](https://github.com/git-for-windows/build-extra).
+## License
+
+[MIT](LICENSE) · Copyright (c) 2026 asemic. Bundled third-party components retain [their own licenses](THIRD_PARTY_NOTICES.md).
