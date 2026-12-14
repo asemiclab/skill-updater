@@ -8,7 +8,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $runtimeHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $env:USERPROFILE '.codex' }
-$privateRuntime = Join-Path $runtimeHome 'skill-updates\.runtime\2.3.0'
+$privateRuntime = Join-Path $runtimeHome 'skill-updates\.runtime\2.3.1'
 if (Test-Path -LiteralPath "$privateRuntime\git\cmd\git.exe") {
     $env:Path = "$privateRuntime\git\cmd;$env:Path"
 }
