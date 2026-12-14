@@ -8,7 +8,7 @@ import tempfile
 import zipfile
 
 base = Path(__file__).resolve().parent
-release = base.parent / "Skill-Updater-2.3.0-Windows-x64.zip"
+release = base.parent / "Skill-Updater-2.3.1-Windows-x64.zip"
 previous = base.parent / "backup-before-2.3/skill-updater.zip"
 with zipfile.ZipFile(base / "build/skill.zip") as z:
     expected = {key:z.read(key) for key in z.namelist()}
@@ -20,16 +20,16 @@ def content(target):
 
 
 with tempfile.TemporaryDirectory(prefix="QA ",dir=base) as tmp:
-    folder = Path(tmp) / "Проверка с пробелами"
+    folder = Path(tmp) / "Test folder with spaces Ω"
     folder.mkdir()
     with zipfile.ZipFile(release) as z:
         z.extractall(folder)
     exe = folder / "Skill-Updater-Setup.exe"
     profile = folder / "user"
     profile.mkdir()
-    home = folder / "Данные Codex"
+    home = folder / "Codex data Ω"
     history = home / "skill-updates/skill-updater"
-    runtime = home / "skill-updates/.runtime/2.3.0"
+    runtime = home / "skill-updates/.runtime/2.3.1"
     target = home / "skills/skill-updater"
     python = runtime / "python/python.exe"
     script = target / "scripts/manage.py"
@@ -43,7 +43,7 @@ with tempfile.TemporaryDirectory(prefix="QA ",dir=base) as tmp:
 
     execute(exe, "--quiet")
     assert content(target)==expected
-    assert execute(python, "-B", script, "--version")==b"2.3.0"
+    assert execute(python, "-B", script, "--version")==b"2.3.1"
     result = execute(python,"-B",script,"doctor","skill-updater")
     assert json.loads(result)["commands"]["git"]
     assert execute(runtime/"git/cmd/git.exe","--version").startswith(b"git version 2.56.1")
@@ -58,7 +58,7 @@ with tempfile.TemporaryDirectory(prefix="QA ",dir=base) as tmp:
     assert (target/"custom.txt").read_text()=="local edits" and initial==pointer.read_bytes()
     print("PASS local modifications preserved", flush=True)
     if not previous.is_file():
-        print("SKIP upgrade and rollback (optional 2.2.0 fixture unavailable)", flush=True)
+        print("SKIP upgrade and rollback (optional 2.3.0 fixture unavailable)", flush=True)
         raise SystemExit(0)
     home.rename(folder/"clean test")
     with zipfile.ZipFile(previous) as z:
@@ -66,11 +66,11 @@ with tempfile.TemporaryDirectory(prefix="QA ",dir=base) as tmp:
     before = content(target)
     execute(exe,"--quiet")
     record = json.loads(pointer.read_bytes())
-    assert record["previous"]["version"]=="2.2.0"
+    assert record["previous"]["version"]=="2.3.0"
     assert content(history/record["backup"]/"before")==before
     assert content(target)==expected
     print("PASS upgrade and backup verification",flush=True)
     # The running Python executable is outside the directory being rolled back.
     event = json.loads(execute(python, "-B", script, "rollback", "skill-updater"))
     assert event["status"]=="restored" and content(target)==before
-    print("PASS rollback to original 2.2.0 bytes",flush=True)
+    print("PASS rollback to original 2.3.0 bytes",flush=True)

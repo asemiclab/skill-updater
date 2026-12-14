@@ -10,15 +10,16 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Diagnostics;
 
+[assembly: AssemblyCopyright("Copyright (c) 2026 asemic")]
 [assembly: AssemblyTitle("Skill Updater Setup")]
 [assembly: AssemblyProduct("Skill Updater")]
-[assembly: AssemblyDescription("Автономная установка Skill Updater для Codex")]
-[assembly: AssemblyVersion("2.3.0.0")]
-[assembly: AssemblyFileVersion("2.3.0.0")]
+[assembly: AssemblyDescription("Offline installer for Skill Updater for Codex")]
+[assembly: AssemblyVersion("2.3.1.0")]
+[assembly: AssemblyFileVersion("2.3.1.0")]
 
 internal static class Setup
 {
-    internal const string Version = "2.3.0";
+    internal const string Version = "2.3.1";
     private const string Skill = "skill-updater";
 
     internal static string Destination()
@@ -26,7 +27,7 @@ internal static class Setup
         string profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         string home = Environment.GetEnvironmentVariable("CODEX_HOME");
         if (String.IsNullOrWhiteSpace(home)) home = Path.Combine(profile, ".codex");
-        if (!Path.IsPathRooted(home)) throw new IOException("Проверьте значение CODEX_HOME.");
+        if (!Path.IsPathRooted(home)) throw new IOException("Check the value of CODEX_HOME.");
         string standard = Path.GetFullPath(Path.Combine(home, "skills", Skill));
         string external = Path.Combine(profile, ".agents", "skills", Skill);
         if (!Directory.Exists(standard) && File.Exists(Path.Combine(external, "SKILL.md"))) return external;
@@ -44,7 +45,7 @@ internal static class Setup
             file.Position = 0;
             string actual = BitConverter.ToString(sha.ComputeHash(file)).Replace("-", "");
             if (!String.Equals(expected, actual, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException("Проверка контрольной суммы не пройдена. " + name);
+                throw new InvalidDataException("Checksum verification failed for " + name);
         }
     }
 
@@ -55,12 +56,12 @@ internal static class Setup
         Directory.CreateDirectory(staging);
         try
         {
-            stage("Проверяем файлы установщика…");
+            stage("Verifying installer files…");
             ExtractResource(staging, "python.zip", Hashes.Python);
             ExtractResource(staging, "git.zip", Hashes.Git);
             ExtractResource(staging, "skill.zip", Hashes.Skill);
             ExtractResource(staging, "deploy.py", Hashes.Worker);
-            stage("Подготавливаем Python и Git…");
+            stage("Preparing Python and Git…");
             string runtime = Path.Combine(staging, "bootstrap");
             ZipFile.ExtractToDirectory(Path.Combine(staging, "python.zip"), runtime);
             var info = new ProcessStartInfo(Path.Combine(runtime, "python.exe"), "-I -B deploy.py");
@@ -72,7 +73,7 @@ internal static class Setup
             info.StandardErrorEncoding = Encoding.UTF8;
             info.StandardOutputEncoding = Encoding.UTF8;
             info.EnvironmentVariables["SKILL_SETUP_TARGET"] = destination;
-            stage("Устанавливаем компоненты и проверяем запуск…");
+            stage("Installing and testing components…");
             using (var process = Process.Start(info))
             {
                 var stdout = process.StandardOutput.ReadToEndAsync();
@@ -81,7 +82,7 @@ internal static class Setup
                 var lines = stdout.Result.Trim().Split(new[] {'\r','\n'}, StringSplitOptions.RemoveEmptyEntries);
                 if (process.ExitCode != 0 || lines.Length == 0)
                     throw new IOException(String.IsNullOrWhiteSpace(stderr.Result) ?
-                        "Не удалось запустить проверку компонентов." : stderr.Result.Trim());
+                        "Could not start component verification." : stderr.Result.Trim());
                 return lines;
             }
         }
@@ -141,7 +142,7 @@ internal sealed class SetupForm : Form
     {
         target = destination;
         bool existing = Directory.Exists(target);
-        Text = "Установка Skill Updater";
+        Text = "Skill Updater Setup";
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Font = new Font("Segoe UI", 10F);
         BackColor = Color.White;
@@ -155,20 +156,20 @@ internal sealed class SetupForm : Form
             Image = Icon.ToBitmap(), SizeMode = PictureBoxSizeMode.Zoom };
         Controls.Add(logo);
         AddText("Skill Updater", 94, 23, 330, 38, 19, true, Ink);
-        AddText("Версия " + Setup.Version + "   ·   Windows x64", 96, 59, 420, 24, 10, false, Muted);
-        heading = AddText(existing ? "Обновление скилла Codex" : "Установка скилла Codex", 30, 101, 540, 38, 16, true, Ink);
-        description = AddText(existing ? "При обновлении сохраним копию прежней версии. Если установлена версия 2.3.0, проверим её файлы." :
-            "Установим скилл для текущего пользователя. В комплект входят Python и Git. Для установки интернет не требуется.",
+        AddText("Version " + Setup.Version + "   ·   Windows x64", 96, 59, 420, 24, 10, false, Muted);
+        heading = AddText(existing ? "Update your Codex skill" : "Install the Codex skill", 30, 101, 540, 38, 16, true, Ink);
+        description = AddText(existing ? "Setup will back up the previous version. If version 2.3.1 is already installed, setup will verify its files." :
+            "Install for the current user. Python and Git are included. No internet connection is required for setup.",
             31, 145, 536, 62, 11, false, Muted);
-        detail = AddText("Папка скилла", 32, 219, 535, 22, 10, true, Ink);
+        detail = AddText("Skill folder", 32, 219, 535, 22, 10, true, Ink);
         path = AddText(target, 32, 245, 536, 50, 10, false, Muted);
         path.AutoEllipsis = true;
         status = AddText("", 32, 292, 535, 28, 10, false, Muted);
         progress = new ProgressBar { Location = new Point(34, 322), Width = 530, Height = 5,
             Style = ProgressBarStyle.Marquee, Visible = false };
         Controls.Add(progress);
-        secondary = AddButton("Отмена", 280, 117, false);
-        primary = AddButton(existing ? "Обновить" : "Установить", 410, 158, true);
+        secondary = AddButton("Cancel", 280, 117, false);
+        primary = AddButton(existing ? "Update" : "Install", 410, 158, true);
         secondary.Click += delegate { Close(); };
         primary.Click += BeginInstall;
         AcceptButton = primary;
@@ -201,30 +202,30 @@ internal sealed class SetupForm : Form
         running = true;
         secondary.Enabled = primary.Enabled = false;
         progress.Visible = true;
-        heading.Text = "Идёт установка";
-        description.Text = "Дождитесь проверки компонентов. Обычно это занимает несколько секунд.";
+        heading.Text = "Installing Skill Updater";
+        description.Text = "Please wait while setup checks the components. This usually takes a few seconds.";
         try
         {
             var result = await Task.Run(() => Setup.Install(target, message =>
                 Invoke(new Action(() => status.Text = message))));
-            heading.Text = result[0] == "current" ? "Версия 2.3.0 уже установлена" :
-                result[0] == "updated" ? "Обновление завершено" : "Установка завершена";
-            description.Text = "Откройте чат Codex и напишите «Проверь обновления скиллов». Если скилл ещё не появился, перезапустите Codex.";
-            if (result.Length > 1) { detail.Text = "Резервная копия"; path.Text = result[1]; }
+            heading.Text = result[0] == "current" ? "Version 2.3.1 is already installed" :
+                result[0] == "updated" ? "Update complete" : "Installation complete";
+            description.Text = "Open a Codex chat and type “Check for skill updates”. Restart Codex if the skill is missing.";
+            if (result.Length > 1) { detail.Text = "Backup folder"; path.Text = result[1]; }
             status.ForeColor = Color.FromArgb(16,111,82);
-            status.Text = "Python, Git и Skill Updater прошли проверку.";
+            status.Text = "Python, Git and Skill Updater passed verification.";
             finished = true;
-            primary.Text = "Готово";
+            primary.Text = "Done";
             secondary.Visible = false;
             Result = 0;
         }
         catch (Exception ex)
         {
             Result = 1;
-            heading.Text = "Установка прервана";
-            description.Text = "Проверьте сообщение об ошибке. Устраните причину и повторите установку.";
+            heading.Text = "Installation stopped";
+            description.Text = "Review the error, resolve the issue and try again.";
             status.Text = "";
-            primary.Text = "Повторить";
+            primary.Text = "Retry";
             MessageBox.Show(this, ex.Message, "Skill Updater", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         finally

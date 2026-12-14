@@ -16,7 +16,7 @@ packages = {
     # https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-64-bit.zip
     "Git": ("git.zip", "e9a9cad9be796c049d2bf709aadb728d85615011675b8e0c67548bda66f30d28")
 }
-files = ["SKILL.md", "install.ps1", "agents/openai.yaml", "scripts/insights.py", "scripts/manage.py",
+files = ["LICENSE", "SKILL.md", "install.ps1", "agents/openai.yaml", "scripts/insights.py", "scripts/manage.py",
          "scripts/sources.json", "tests/test_updates.py", "tests/test_release.py"]
 
 
@@ -58,7 +58,7 @@ def build():
                     "/win32icon:" + str(work / "app.ico"), "/win32manifest:" + str(base / "app.manifest"),
                     "/out:" + str(exe), *[f"/resource:{file},{file.name}" for file in resources.values()],
                     str(hashes), str(base / "Setup.cs")], cwd=work, check=True)
-    artifact = project / "Skill-Updater-2.3.0-Windows-x64.zip"
+    artifact = project / "Skill-Updater-2.3.1-Windows-x64.zip"
     with ZipFile(artifact, "w", ZIP_STORED) as z:
         z.write(exe, exe.name)
     with ZipFile(artifact) as z:
